@@ -55,10 +55,10 @@ class Login(Resource):
         
         # Create tokens
         access_token = create_access_token(
-            identity=user.id,
+            identity=str(user.id),
             additional_claims={"email": user.email}
         )
-        refresh_token = create_refresh_token(identity=user.id)
+        refresh_token = create_refresh_token(identity=str(user.id))
         
         return token_schema.dump({
             "access_token": access_token,
@@ -133,7 +133,7 @@ class Profile(Resource):
             JSON response with user data
         """
         current_user_id = get_jwt_identity()
-        user = User.query.get(current_user_id)
+        user = User.query.get(int(current_user_id))
         
         if not user:
             raise AuthenticationError("User not found")

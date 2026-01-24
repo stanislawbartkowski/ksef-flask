@@ -12,6 +12,9 @@ class BaseConfig:
     JWT_SECRET_KEY: str = os.environ.get("JWT_SECRET_KEY", "jwt-secret-key-change-in-production")
     JWT_ACCESS_TOKEN_EXPIRES: int = 3600  # 1 hour
     JWT_REFRESH_TOKEN_EXPIRES: int = 2592000  # 30 days
+    JWT_TOKEN_LOCATION = ["headers", "cookies", "json", "query_string"]
+    JWT_CSRF_CHECK_FORM: bool = False
+    JWT_CSRF_IN_HEADERS: bool = False
     
     # Database Configuration
     SQLALCHEMY_DATABASE_URI: str = os.environ.get(
@@ -48,6 +51,8 @@ class TestingConfig(BaseConfig):
     SQLALCHEMY_DATABASE_URI: str = "sqlite:///:memory:"
     JWT_ACCESS_TOKEN_EXPIRES: int = 300  # 5 minutes for testing
     WTF_CSRF_ENABLED: bool = False
+    JWT_CSRF_CHECK_FORM: bool = False
+    JWT_CSRF_IN_HEADERS: bool = False
 
 
 class ProductionConfig(BaseConfig):
