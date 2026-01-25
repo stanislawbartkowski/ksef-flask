@@ -1,3 +1,4 @@
+# W przygotowaniu
 # KSeF Flask API
 
 A RESTful API for integrating with the Polish National e-Invoice System (KSeF - Krajowy System e-Faktur).
