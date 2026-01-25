@@ -36,3 +36,6 @@ mypy>=1.8.0
 
 # Environment management
 python-dotenv>=1.0.0
+
+# ksef module
+git+https://github.com/stanislawbartkowski/ksef_cli.git
